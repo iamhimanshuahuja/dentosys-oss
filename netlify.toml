@@ -1,0 +1,92 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Supabase settings are NOT kept in this file. Set them in Netlify → Site configuration → Environment variables
+  # (scope: Builds + Functions, so the edge functions can read them too):
+  #   NEXT_PUBLIC_SUPABASE_URL              https://<project-ref>.supabase.co
+  #   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY  sb_publishable_…  (public by design: it ships in the browser; RLS protects the data)
+  #   SITE_URL                              https://your-domain (used in clinic pages and the sitemap)
+  #   VITE_CLARITY_ID                       optional, Microsoft Clarity project id
+  # Or set VITE_DATA_PROVIDER = "demo" to run the seeded demo with no backend.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,NEXT_PUBLIC_SUPABASE_URL"
+
+# /api/health (uptime monitors) and /mcp are proxied to Supabase by the edge functions in netlify/edge-functions
+# (health.ts, mcp-proxy.ts), which read the Supabase URL from the environment variables above.
+
+# SPA routes → app.html (marketing site stays static HTML for SEO)
+[[redirects]]
+  from = "/status"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/app/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/app"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/portal/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/portal"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/hq/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/hq"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/book/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/d/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/c/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/p/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/display/*"
+  to = "/app.html"
+  status = 200
+# Clinic websites: rendered as HTML by the Edge Function `clinic-page` (netlify/edge-functions). This rewrite only
+# runs when the function passes (demo builds), so the app shows the page instead.
+[[redirects]]
+  from = "/clinic/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/privacy/*"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/checkin/*"
+  to = "/app.html"
+  status = 200
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1,0 +1,93 @@
+/* A4 paper for prescriptions & invoices. Real units (mm / pt) so the screen preview matches the printout. */
+@page { size: A4; margin: 0; }
+
+.paper-stage { min-height: 100dvh; background: #e9ebe6; padding: 0 0 40px; overflow-x: clip; width: 100%; }
+.paper-holder { margin-top: 16px; }
+.paper-holder { position: relative; width: 100%; }
+html.dark .paper-stage { background: #1a1c19; }
+.paper-scale { position: absolute; left: 50%; top: 0; transform-origin: top center; width: 210mm; }
+
+.a4 {
+  --pc: #1f6f5c;               /* print accent (set from settings) */
+  position: relative; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #16181a;
+  font-family: "Outfit Variable", "Noto Sans Devanagari", system-ui, sans-serif; font-size: 10pt; line-height: 1.35;
+  display: flex; flex-direction: column; box-shadow: 0 10px 40px rgb(0 0 0 / 0.18); -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.a4 * { box-sizing: border-box; }
+.a4-watermark { position: absolute; left: 50%; top: 52%; width: 135mm; max-height: 150mm; object-fit: contain; transform: translate(-50%, -50%); pointer-events: none; z-index: 0; }
+.a4 > header, .a4 > footer, .a4 > .a4-body { position: relative; z-index: 1; }
+.a4-body { flex: 1; padding: 0 14mm; display: flex; flex-direction: column; }
+.a4-muted { color: #5b6168; }
+.a4-small { font-size: 8.5pt; }
+.a4-tiny { font-size: 7.5pt; }
+.a4-rule { height: 0; border-top: 0.6pt solid #c9ccd0; margin: 3mm 0; }
+
+/* Letterhead */
+.lh { padding: 10mm 14mm 0; }
+.lh-top { display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
+.lh-brand { display: flex; align-items: center; gap: 4mm; min-width: 0; }
+.lh-logo { width: 18mm; height: 18mm; object-fit: contain; flex: none; }
+.lh-logo-fallback { width: 16mm; height: 16mm; border-radius: 4mm; background: var(--pc); color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 16pt; flex: none; }
+.lh-name { font-size: 19pt; font-weight: 600; color: var(--pc); line-height: 1.1; letter-spacing: -0.01em; }
+.lh-tag { font-size: 9pt; color: #5b6168; margin-top: 0.6mm; }
+.lh-contact { text-align: right; font-size: 8.5pt; color: #3b4046; line-height: 1.45; }
+.lh-docs { display: flex; justify-content: space-between; gap: 10mm; margin-top: 5mm; }
+.lh-doc { font-size: 8.5pt; line-height: 1.4; color: #2b2f33; }
+.lh-doc b { font-size: 11pt; color: #16181a; }
+.lh-doc .q { font-weight: 500; }
+.lh-band { margin-top: 4mm; background: var(--pc); color: #fff; text-align: center; font-weight: 500; font-size: 10pt; letter-spacing: 0.04em; padding: 1.8mm 4mm; border-radius: 1.2mm; }
+.lh-line { margin-top: 4mm; border-top: 1.4pt solid var(--pc); }
+
+/* Patient strip */
+.pt { display: flex; justify-content: space-between; gap: 6mm; margin-top: 5mm; padding-bottom: 2.5mm; border-bottom: 0.6pt solid #c9ccd0; font-size: 9.5pt; }
+.pt b { font-weight: 600; }
+.alrt { margin-top: 2mm; color: #b42318; font-size: 9pt; font-weight: 500; }
+.sec { margin-top: 3mm; font-size: 9.5pt; }
+.sec > b { font-weight: 600; }
+.rx-mark { font-family: Georgia, "Times New Roman", serif; font-size: 22pt; font-style: italic; margin: 3mm 0 1mm; color: #16181a; }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tbl th { text-align: left; font-weight: 600; font-size: 8.5pt; padding: 1.8mm 1.5mm; border-top: 0.8pt solid #16181a; border-bottom: 0.8pt solid #16181a; white-space: nowrap; }
+.tbl td { vertical-align: top; padding: 2mm 1.5mm; border-bottom: 0.5pt solid #d9dcdf; font-size: 9.5pt; }
+.tbl tr { break-inside: avoid; }
+.tbl .r { text-align: right; }
+.tbl .c { text-align: center; }
+.tbl .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.med { font-weight: 600; text-transform: uppercase; letter-spacing: 0.01em; }
+.hi { font-size: 9pt; color: #2b2f33; }
+
+/* Totals & payment */
+.inv-head { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 5mm; }
+.inv-title { font-size: 15pt; font-weight: 600; letter-spacing: 0.08em; color: var(--pc); }
+.inv-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm; margin: 4mm 0 4mm; font-size: 9pt; }
+.inv-meta .k { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.12em; color: #5b6168; margin-bottom: 0.8mm; }
+.totals { width: 72mm; margin-left: auto; font-size: 9.5pt; }
+.totals div { display: flex; justify-content: space-between; padding: 0.9mm 0; }
+.totals .grand { border-top: 0.8pt solid #16181a; margin-top: 1mm; padding-top: 1.6mm; font-weight: 600; font-size: 11pt; }
+.totals .due { font-weight: 700; font-size: 12pt; color: var(--pc); }
+.pay-row { display: flex; justify-content: space-between; gap: 8mm; margin-top: 5mm; align-items: flex-start; }
+.upi { display: flex; gap: 3.5mm; align-items: center; border: 0.6pt solid #c9ccd0; border-radius: 2.5mm; padding: 3mm; }
+.upi img { width: 30mm; height: 30mm; }
+.stamp { position: absolute; right: 22mm; top: 92mm; transform: rotate(-12deg); border: 2.2pt solid; border-radius: 2mm; padding: 1mm 4mm; font-size: 20pt; font-weight: 700; letter-spacing: 0.2em; opacity: 0.75; }
+
+/* Signature & footer */
+.sign { margin-top: auto; padding-top: 10mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+.sign-box { text-align: right; font-size: 8.5pt; line-height: 1.4; min-width: 55mm; }
+.sign-box img { height: 16mm; max-width: 55mm; object-fit: contain; display: block; margin-left: auto; margin-bottom: 1mm; }
+.sign-box b { font-size: 10pt; }
+.sign-line { border-top: 0.6pt solid #16181a; margin-bottom: 1mm; width: 55mm; margin-left: auto; }
+.ft { margin-top: 6mm; }
+.ft-band { background: var(--pc); color: #fff; padding: 2.2mm 14mm; font-size: 8.5pt; white-space: pre-line; }
+.ft-note { text-align: center; font-size: 7.5pt; color: #5b6168; padding: 1.5mm 14mm 4mm; letter-spacing: 0.06em; }
+
+/* Print: only the paper. Hides the app shell, toolbars and anything injected by the host. */
+@media print {
+  html, body { background: #fff !important; }
+  body > *:not(#root) { display: none !important; }
+  .paper-stage { padding: 0 !important; background: #fff !important; min-height: 0; }
+  .paper-holder { height: auto !important; }
+  .paper-scale { position: static !important; transform: none !important; width: auto; }
+  .a4 { box-shadow: none; margin: 0; }
+  .no-print { display: none !important; }
+}

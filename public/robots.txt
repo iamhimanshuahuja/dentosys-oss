@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Allow: /book/
+Allow: /clinic/
+Disallow: /app
+Disallow: /portal
+Disallow: /hq
+Disallow: /display
+
+Sitemap: https://dentosys.in/sitemap.xml
+Sitemap: https://dentosys.in/sitemap-clinics.xml

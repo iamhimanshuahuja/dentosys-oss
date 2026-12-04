@@ -1,0 +1,33 @@
+# Minimal Supabase CLI config — `supabase init` will extend this.
+project_id = "dentosys"
+
+[auth]
+site_url = "https://dentosys.in"
+additional_redirect_urls = ["http://localhost:5173"]
+
+[auth.email]
+enable_confirmations = false   # email verification OFF for now (turn on before public launch)
+
+[auth.sms]
+enable_signup = true
+
+[functions.send-message]
+verify_jwt = true
+
+[functions.run-automations]
+verify_jwt = true
+
+[functions.ai]
+verify_jwt = true
+
+# Auth "Send SMS" hook: Auth calls it without a user JWT; the request is checked by its webhook signature instead.
+[functions.send-otp-whatsapp]
+verify_jwt = false
+
+# Online payment links: staff call it signed in; patients call it from the public invoice page with the invoice token.
+[functions.payment-link]
+verify_jwt = false
+
+# Razorpay / Cashfree / Stripe call this; each request is checked by the provider's signature instead of a JWT.
+[functions.payment-webhook]
+verify_jwt = false

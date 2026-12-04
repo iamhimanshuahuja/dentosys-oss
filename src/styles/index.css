@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/jetbrains-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────────────────────── DentoSys design tokens ─────────────────────────
+   All colours are CSS variables so the theme (dark/light) and the per-clinic
+   accent can be switched at runtime from Settings → Branding.               */
+:root, .dark .pdf-light {   /* .pdf-light: a light-theme island for documents turned into PDFs */
+  --accent: 210 242 107;          /* lime – default brand accent            */
+  --accent-ink: 22 26 14;         /* text on accent                          */
+  --sky: 141 176 227;             /* data blue                               */
+  --cream: 233 216 166;
+  --clay: 233 145 120;
+  --mint: 127 227 195;
+  --rose: 244 132 140;
+  --violet: 185 163 247;
+
+  /* light theme */
+  --bg: 243 244 239;
+  --bg-glow-1: 210 242 107;
+  --bg-glow-2: 141 176 227;
+  --surface: 255 255 255;
+  --surface-2: 247 248 244;
+  --ink: 18 21 19;
+  --ink-2: 70 78 72;
+  --muted: 120 128 121;
+  --line: 18 21 19;
+  --line-a: 0.08;
+  --glass-a: 0.72;
+  --tint-blue: 222 232 246;
+  --tint-olive: 232 240 214;
+  --tint-clay: 246 226 218;
+  --tint-plain: 255 255 255;
+  --accent-text: 92 122 16;
+  --sky: 74 124 200; --cream: 176 136 40; --clay: 206 104 72; --mint: 28 160 118; --rose: 214 72 88; --violet: 124 92 214;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(0 0 0 / 0.12);
+}
+
+.dark {
+  --bg: 14 17 16;
+  --surface: 30 34 32;
+  --surface-2: 38 43 40;
+  --ink: 242 244 239;
+  --ink-2: 200 206 199;
+  --muted: 148 157 150;
+  --line: 255 255 255;
+  --line-a: 0.08;
+  --glass-a: 0.55;
+  --tint-blue: 62 76 94;
+  --tint-olive: 80 94 54;
+  --tint-clay: 104 70 61;
+  --tint-plain: 36 40 38;
+  --accent-text: var(--accent);
+  --sky: 141 176 227; --cream: 233 216 166; --clay: 233 145 120; --mint: 127 227 195; --rose: 244 132 140; --violet: 185 163 247;
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 20px 40px -24px rgb(0 0 0 / 0.6);
+}
+
+@theme {
+  --font-sans: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --color-bg: rgb(var(--bg));
+  --color-surface: rgb(var(--surface));
+  --color-surface-2: rgb(var(--surface-2));
+  --color-ink: rgb(var(--ink));
+  --color-ink-2: rgb(var(--ink-2));
+  --color-muted: rgb(var(--muted));
+  --color-accent: rgb(var(--accent));
+  --color-accent-ink: rgb(var(--accent-ink));
+  --color-accent-text: rgb(var(--accent-text));
+  --color-sky: rgb(var(--sky));
+  --color-cream: rgb(var(--cream));
+  --color-clay: rgb(var(--clay));
+  --color-mint: rgb(var(--mint));
+  --color-rose: rgb(var(--rose));
+  --color-violet: rgb(var(--violet));
+  --color-tint-blue: rgb(var(--tint-blue));
+  --color-tint-olive: rgb(var(--tint-olive));
+  --color-tint-clay: rgb(var(--tint-clay));
+  --color-tint-plain: rgb(var(--tint-plain));
+  --color-line: rgb(var(--line) / var(--line-a));
+
+  --radius-card: 1.25rem;
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body {
+    @apply bg-bg text-ink font-sans;
+    min-height: 100dvh;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { background: rgb(var(--accent) / 0.35); }
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.15) transparent; }
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; border-radius: 8px; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+}
+
+@layer components {
+  /* blocked time on the calendar (lunch, leave, surgery): hatched, quieter than an appointment */
+  .calendar-block { background: repeating-linear-gradient(135deg, rgb(var(--line) / 0.07) 0 6px, rgb(var(--line) / 0.02) 6px 12px), rgb(var(--surface) / 0.6); }
+  /* Flat page background: depth comes from surface steps and hairlines, not colour washes */
+  .app-backdrop {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: rgb(var(--bg));
+  }
+  .accent-underline {
+    background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent)));
+    background-size: 100% 3px; background-repeat: no-repeat; background-position: 0 100%;
+    padding-bottom: 2px;
+  }
+  .field {
+    @apply w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition;
+    background: rgb(var(--surface-2) / 0.9);
+    border: 1px solid rgb(var(--line) / var(--line-a));
+  }
+  .field:focus { border-color: rgb(var(--accent) / 0.8); box-shadow: 0 0 0 4px rgb(var(--accent) / 0.15); }
+  .field::placeholder { color: rgb(var(--muted)); }
+  .scroll-x { overflow-x: auto; scrollbar-width: none; }
+  .scroll-x::-webkit-scrollbar { display: none; }
+  .shimmer {
+    background: linear-gradient(90deg, rgb(var(--line) / 0.04), rgb(var(--line) / 0.10), rgb(var(--line) / 0.04));
+    background-size: 200% 100%; animation: shimmer 1.4s infinite linear;
+  }
+}
+
+@utility glass {
+  background: rgb(var(--surface) / var(--glass-a));
+  border: 1px solid rgb(var(--line) / var(--line-a));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+@utility card {
+  background: rgb(var(--surface) / var(--glass-a));
+  border: 1px solid rgb(var(--line) / var(--line-a));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-radius: var(--radius-card);
+}
+@utility hairline { border-color: rgb(var(--line) / var(--line-a)); }
+@utility num { font-variant-numeric: tabular-nums; }
+@utility label { font-size: 12px; color: rgb(var(--muted)); font-weight: 500; }
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; color: black; }
+  .print-sheet { box-shadow: none !important; border: none !important; background: white !important; color: black !important; }
+}
+
+@keyframes ds-progress {
+  0% { transform: translateX(-100%) scaleX(0.35); }
+  50% { transform: translateX(20%) scaleX(0.6); }
+  100% { transform: translateX(100%) scaleX(0.35); }
+}
+@media (prefers-reduced-motion: reduce) { @keyframes ds-progress { from, to { transform: none; } } }
+
+/* Hide the host's "Powered by Netlify" badge for signed-in users and on paper. */
+html.ds-authed #nl-badge-frame, html.ds-authed iframe[title="Powered by Netlify"] { display: none !important; }
+@media print { #nl-badge-frame, iframe[title="Powered by Netlify"] { display: none !important; } }
+
+/* The public booking page (/book/:slug) keeps its original look; see src/app/LegacyLook.tsx. Unlayered so it wins. */
+.legacy-look .app-backdrop {
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgb(var(--bg-glow-1) / 0.10), transparent 60%),
+    radial-gradient(50rem 36rem at 95% 10%, rgb(var(--bg-glow-2) / 0.10), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 110%, rgb(var(--clay) / 0.07), transparent 60%),
+    rgb(var(--bg));
+}
+.legacy-look .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
+
+/* Touch devices: iOS Safari zooms the whole page when a focused field is under 16px, and the zoom sticks.
+   Unlayered so it beats the text-sm on .field and the other Tailwind size classes. */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select, textarea { font-size: 16px; }
+}

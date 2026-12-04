@@ -1,0 +1,15 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+.DS_Store
+*.log
+supabase/.temp
+.claude/settings.local.json
+*.tsbuildinfo
+Claude outputs
+
+# local-only QA credentials
+qa-credentials.local.md
+.netlify/
